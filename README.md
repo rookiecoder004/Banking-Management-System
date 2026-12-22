@@ -44,3 +44,9 @@ python -m unittest discover -s tests -v
 - `bank/server.py` — Threaded HTTP REST API and static file server
 - `static/` — Web dashboard (`index.html`, `styles.css`, `app.js`)
 - `tests/test_banking.py` — Unit and end-to-end HTTP API tests
+
+
+//successfully made, deployed and tested By
+Faiz Ahmed 
+Debanjan Datta
+Sayantan Halder//
