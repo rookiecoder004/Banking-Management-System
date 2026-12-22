@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Bank — Online Banking Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTHENTICATION VIEW -->
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-hero">
+      <div class="brand-row">
+        <div class="brand-mark">AB</div>
+        <div>
+          <h1>Aurora Bank</h1>
+          <p class="brand-sub">Personal &amp; Institutional Banking Portal</p>
+        </div>
+      </div>
+
+      <h2>Trusted Digital Banking for Every Financial Milestone.</h2>
+      <p class="hero-copy">
+        Access your savings and checking accounts, execute instant fund transfers,
+        invest in fixed deposits, manage loan repayments, and download official
+        account statements securely from one portal.
+      </p>
+
+      <div class="demo-box">
+        <div class="demo-title">Quick Portal Access (Sample Profiles)</div>
+        <div class="demo-buttons">
+          <button type="button" class="btn-demo" data-demo-user="alice" data-demo-pass="alice123">
+            Personal Banking: Alice (PIN 1234)
+          </button>
+          <button type="button" class="btn-demo" data-demo-user="bob" data-demo-pass="bob123">
+            Personal Banking: Bob (PIN 4321)
+          </button>
+          <button type="button" class="btn-demo btn-demo-admin" data-demo-user="admin" data-demo-pass="admin123">
+            Bank Officer / Administrator
+          </button>
+        </div>
+      </div>
+
+      <ul class="feature-pills">
+        <li>PIN-Protected Transactions</li>
+        <li>Instant Fund Transfers</li>
+        <li>Official Account Statements</li>
+        <li>Term Deposits &amp; Loans</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <div class="tab-switch">
+        <button id="tab-login" class="tab-btn active" type="button">Sign In</button>
+        <button id="tab-register" class="tab-btn" type="button">Open Account</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="field">
+          <label for="login-identifier">Username or Email</label>
+          <input id="login-identifier" type="text" placeholder="Enter your username or email" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In to Online Banking</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-fullname">Full Name</label>
+            <input id="reg-fullname" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" type="text" placeholder="janedoe" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" placeholder="jane@university.edu" required />
+          </div>
+          <div class="field">
+            <label for="reg-phone">Phone</label>
+            <input id="reg-phone" type="text" placeholder="+1-555-0123" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-address">Residential Address</label>
+          <input id="reg-address" type="text" placeholder="123 University Ave" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-account-type">Account Type</label>
+            <select id="reg-account-type">
+              <option value="savings">Savings (4.00% p.a.)</option>
+              <option value="checking">Checking (0.50% p.a.)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-deposit">Initial Deposit (₹)</label>
+            <input id="reg-deposit" type="number" min="0" step="0.01" value="500" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input id="reg-password" type="password" minlength="6" required />
+          </div>
+          <div class="field">
+            <label for="reg-pin">4-Digit Transaction PIN</label>
+            <input id="reg-pin" type="password" pattern="\d{4}" maxlength="4" placeholder="1234" required />
+          </div>
+        </div>
+        <p class="hint">New self-registered accounts start as <strong>Pending</strong> until approved by Bank Admin.</p>
+        <button type="submit" class="btn btn-primary btn-full">Submit Account Application</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">AB</div>
+        <div>
+          <div class="brand-name">Aurora Bank</div>
+          <div id="role-badge" class="role-pill">Customer</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="nav-list"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="user-initials" class="avatar">U</div>
+          <div class="user-meta">
+            <div id="user-fullname" class="user-name">User</div>
+            <div id="user-username" class="user-sub">@user</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-full" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Overview</h2>
+          <p id="page-subtitle" class="subtitle"></p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refresh-btn" class="btn btn-outline" type="button">Refresh Data</button>
+        </div>
+      </header>
+
+      <main id="view-content" class="view-content"></main>
+    </div>
+  </div>
+
+  <!-- MODAL FOR QUICK ACTIONS / DETAILS -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Action</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
